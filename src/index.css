@@ -1,0 +1,233 @@
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #f8f7fc;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px,
+    rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 15px/150% var(--sans);
+  letter-spacing: 0.15px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #1a1a2e;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px,
+      rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  .paper {
+    background: #1e1e3a;
+    box-shadow: 
+      rgba(0, 0, 0, 0.5) 0 10px 15px -3px,
+      rgba(0, 0, 0, 0.3) 0 4px 6px -2px;
+  }
+
+  .paper::before {
+    border-color: #3a3a5a;
+  }
+
+  .paper-title {
+    color: #f0f0f0;
+  }
+
+  .paper-author {
+    color: #e0e0e0;
+  }
+
+  .paper-institution {
+    color: #aaa;
+  }
+
+  .paper-divider {
+    border-top-color: #3a3a5a;
+  }
+
+  .paper-body {
+    color: #e0e0e0;
+  }
+
+  .paper-body .placeholder {
+    color: #777;
+  }
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  text-align: left;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+input, textarea, select {
+  font: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+/* ============================================
+   PRINT STYLES - Sembunyikan UI, tampilkan hanya kertas A4
+   ============================================ */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  /* Reset seluruh layout layar agar kertas menjadi satu-satunya isi cetak */
+  html,
+  body,
+  #root,
+  .app,
+  .workspace,
+  .preview-panel-wrapper {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    flex: none !important;
+  }
+
+  /* Sembunyikan header, panel editor, & sandbox pengukuran */
+  .header,
+  .editor-panel-wrapper,
+  .a4-measure-sandbox {
+    display: none !important;
+  }
+
+  /* Paper preview: reset zoom/transform, tanpa jarak antar kertas */
+  .paper-preview {
+    zoom: 1 !important;
+    transform: none !important;
+    display: block !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  /* Setiap halaman A4: satu lembar A4 utuh hasil auto-pagination */
+  .a4-page,
+  .paper-sheet {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    padding: 4cm 3cm 3cm 4cm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    position: relative !important;
+    overflow: hidden !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  /* Halaman terakhir: hindari halaman kosong ekstra di akhir PDF */
+  .a4-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  /* Konten halaman: pas 227mm di dalam margin */
+  .a4-content {
+    width: 100% !important;
+    height: 227mm !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  .cover-page {
+    height: 297mm !important;
+    padding: 4cm 3cm 3cm 4cm !important;
+    overflow: hidden !important;
+  }
+
+  .cover-page .a4-content {
+    height: calc(297mm - 7cm) !important;
+  }
+
+  /* Nomor halaman tetap tampil rapi di area margin bawah kertas */
+  .page-footer {
+    position: absolute !important;
+    bottom: 1.4cm !important;
+    left: 4cm !important;
+    right: 3cm !important;
+    text-align: center !important;
+    display: block !important;
+  }
+
+  .page-number {
+    position: static !important;
+    transform: none !important;
+  }
+
+  /* Pastikan font hitam solid untuk cetak */
+  .paper-preview,
+  .paper-preview * {
+    color: #000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

@@ -1,0 +1,428 @@
+/**
+ * PaperFlow - App CSS
+ * Layout utama: Header + Workspace (Editor Panel kiri + Preview Panel kanan)
+ */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+}
+
+.doc-type-badge {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.util-buttons {
+  gap: 8px;
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
+}
+
+/* Status Group: Word Count & Auto-save Indicator */
+.status-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.save-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.save-indicator.saving {
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.save-indicator.saved {
+  color: #16a34a;
+  background: #dcfce7;
+}
+
+.save-indicator.idle {
+  color: var(--text);
+  opacity: 0.6;
+  background: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  .save-indicator.saved {
+    color: #86efac;
+    background: #14532d;
+  }
+  .save-indicator.idle {
+    color: var(--text);
+    opacity: 0.5;
+  }
+}
+
+.word-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--text-h);
+  opacity: 0.8;
+}
+
+.control-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-h);
+  white-space: nowrap;
+}
+
+.control-select {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 13px;
+  font-family: var(--sans);
+  cursor: pointer;
+  min-width: 120px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.control-select:hover {
+  border-color: var(--accent-border);
+}
+
+.control-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+/* Zoom Slider */
+.zoom-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zoom-slider {
+  flex: 1;
+  max-width: 150px;
+  min-width: 100px;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--border);
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+.zoom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  border: 2px solid var(--bg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.zoom-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 3px 8px rgba(170, 59, 255, 0.4);
+}
+
+.zoom-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--bg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.zoom-value {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-h);
+  min-width: 45px;
+  text-align: right;
+}
+
+/* Buttons in header */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--sans);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 11px;
+}
+
+/* Download Word button - darker purple for better contrast */
+.btn-download {
+  background: #6d28d9;
+  color: #ffffff;
+  border-color: #6d28d9;
+  font-weight: 700;
+}
+
+.btn-download:hover {
+  background: #5b21b6;
+  border-color: #5b21b6;
+  filter: brightness(1.05);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+
+.btn-secondary {
+  background: var(--bg);
+  color: var(--text-h);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn-secondary {
+    background: #1e1e3a;
+    border-color: #2e303a;
+    color: var(--text-h);
+  }
+  .btn-secondary:hover {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+  }
+}
+
+/* ============================================
+   WORKSPACE (Layout Utama)
+   ============================================ */
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px;
+  gap: 16px;
+}
+
+/* Panel Kiri: Editor */
+.editor-panel-wrapper {
+  flex: 0 0 480px;
+  max-width: 480px;
+  min-width: 440px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 1100px) {
+  .editor-panel-wrapper {
+    flex: 1;
+    max-width: none;
+    min-width: 0;
+    max-height: 50vh;
+    height: auto;
+    overflow: hidden;
+  }
+}
+
+/* Panel Kanan: Pratinjau */
+.preview-panel-wrapper {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #e8e8e8;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.06);
+  height: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  .preview-panel-wrapper {
+    background: #1a1a2e;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1100px) {
+  .workspace {
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .header {
+    padding: 12px 16px;
+  }
+
+  .header-controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .util-buttons {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+    border-left: none;
+    padding-left: 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .util-buttons button { flex-shrink: 0; }
+  .status-group {
+    margin-left: 8px;
+    padding-left: 10px;
+    border-left: 1px solid var(--border);
+    gap: 10px;
+  }
+  .zoom-value { min-width: auto; margin-right: 2px; }
+}
+
+@media (max-width: 700px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .header-left {
+    justify-content: space-between;
+  }
+
+  .header-controls {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .control-group {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .control-select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .workspace {
+    padding: 8px;
+  }
+}
+
+/* ============================================
+   DARK MODE SUPPORT
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+  .header {
+    background: #1a1a2e;
+    border-color: #2e303a;
+  }
+}

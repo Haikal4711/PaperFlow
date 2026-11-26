@@ -1,0 +1,604 @@
+/**
+ * PaperFlow - PaperPreview CSS
+ * Styling untuk simulasi kertas A4 presisi (210mm x 297mm)
+ * Margin fisik: Atas 4cm, Kiri 4cm, Kanan 3cm, Bawah 3cm
+ */
+
+/* ============================================
+   WRAPPER UTAMA - Panel Pratinjau
+   ============================================ */
+.paper-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px; /* Jarak antar lembar kertas */
+  padding: 40px 20px;
+  background: #f0f0f0; /* Latar belakang panel pratinjau (abu-abu muda) */
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* ============================================
+   HALAMAN A4 - Dasar
+   ============================================ */
+.a4-page,
+.paper-sheet {
+  position: relative;
+  width: 210mm;           /* Lebar kertas A4 standar */
+  height: 297mm;          /* Tinggi kertas A4 presisi */
+  min-height: 297mm;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;    /* Kertas putih bersih */
+  color: #000000;         /* Teks hitam pekat */
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(0, 0, 0, 0.06); /* Efek kertas nyata dengan bayangan halus */
+  border-radius: 2px;     /* Sedikit rounded untuk realisme */
+  box-sizing: border-box;
+  /* Margin fisik kertas: Atas 4cm, Kanan 3cm, Bawah 3cm, Kiri 4cm */
+  padding: 4cm 3cm 3cm 4cm;
+  overflow: hidden;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Area konten di dalam margin (297mm - 4cm atas - 3cm bawah = 227mm) */
+.a4-content {
+  width: 100%;
+  height: 227mm;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Footer khusus nomor halaman di area margin bawah (3cm) */
+.page-footer {
+  position: absolute;
+  bottom: 1.4cm;
+  left: 4cm;
+  right: 3cm;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Nomor halaman di tengah bawah */
+.page-number {
+  font-size: 12pt;
+  font-family: inherit;
+  color: #000000;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+}
+
+/* Sandbox tersembunyi untuk 2-pass measurement pagination */
+.a4-measure-sandbox {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  width: 140mm; /* 210mm - 4cm kiri - 3cm kanan */
+  box-sizing: border-box;
+}
+
+.a4-measure-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.a4-measure-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.a4-measure-height-probe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 227mm;
+  pointer-events: none;
+}
+
+/* ============================================
+   TIPOGRAFI DASAR DOKUMEN
+   ============================================ */
+.doc-paragraph {
+  margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
+  text-indent: 1.25cm;    /* Indentasi paragraf standar 1.25cm */
+  line-height: inherit;
+  orphans: 2;
+  widows: 2;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Item bernomor (Rumusan Masalah, Tujuan, Saran) */
+.numbered-item {
+  display: block;
+  text-indent: 0;
+  padding-left: 1.25cm;   /* Sama dengan indent paragraf */
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.item-number {
+  display: inline-block;
+  width: 1.25cm;
+  margin-left: -1.25cm;   /* Tarik ke kiri agar sejajar indent */
+  text-align: right;
+  padding-right: 0.5cm;
+}
+
+/* ============================================
+   JUDUL DAN HEADING
+   ============================================ */
+.section-title {
+  text-align: center;
+  font-weight: bold;
+  font-size: 14pt;
+  margin: 0 0 24pt 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5pt;
+}
+
+.bab-title {
+  text-align: center;
+  font-weight: bold;
+  font-size: 14pt;
+  margin: 0 0 6pt 0;
+  text-transform: uppercase;
+}
+
+.bab-title-sub {
+  text-align: center;
+  font-weight: bold;
+  font-size: 14pt;
+  margin: 0 0 24pt 0;
+  text-transform: uppercase;
+}
+
+.subbab-title {
+  text-align: left;
+  font-weight: bold;
+  font-size: 12pt;
+  margin: 18pt 0 12pt 0;
+  text-transform: none;
+}
+
+.subsubbab-title {
+  text-align: left;
+  font-weight: bold;
+  font-size: 12pt;
+  margin: 12pt 0 6pt 0;
+  font-style: italic;
+}
+
+/* Judul tidak boleh menerobos margin kiri/kanan */
+.section-title,
+.bab-title,
+.bab-title-sub,
+.subbab-title,
+.subsubbab-title,
+.lampiran-title,
+.toc-label {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.section-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* Jarak antar paragraf diatur via margin paragraf */
+}
+
+/* ============================================
+   HALAMAN COVER - Standar Kampus Indonesia
+   Urutan: MAKALAH -> Judul -> Logo -> Keterangan+MK+Dosen -> Disusun Oleh -> Univ/Kota/Tahun
+   ============================================ */
+.cover-page {
+  display: flex;
+  align-items: flex-start; /* Mulai dari atas margin (4cm) */
+  justify-content: center;
+}
+
+/* Tinggi bersih A4: 297mm - margin atas 4cm - margin bawah 3cm */
+.cover-page .a4-content {
+  height: calc(297mm - 7cm);
+}
+
+.cover-container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between; /* Ratakan seluruh blok agar muat 1 halaman */
+  text-align: center;
+  gap: 0;
+}
+
+/* Kunci lebar cover & semua paragrafnya agar tidak menerobos margin */
+.cover-container,
+.cover-title,
+.cover-meta,
+.cover-penulis,
+.cover-univ,
+.cover-container p {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  box-sizing: border-box;
+}
+
+.cover-doc-type {
+  font-size: 14pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 0;
+  letter-spacing: 0.5pt;
+}
+
+.cover-title {
+  font-size: 14pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 1.4;
+  letter-spacing: 0.5pt;
+  margin: 0;
+  white-space: pre-line; /* Penting: biarkan \n dari Enter berfungsi */
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.cover-meta {
+  font-size: 12pt;
+  line-height: 2;
+  margin: 0;
+}
+
+.cover-meta p {
+  margin: 2pt 0;
+}
+
+.cover-logo-area {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.cover-logo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8pt;
+  width: 5.5cm;
+  height: 5.5cm;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  padding: 20pt;
+  box-sizing: border-box;
+  justify-content: center;
+}
+
+.logo-emblem {
+  width: 40px;
+  height: 40px;
+  color: #000000;
+}
+
+.logo-text {
+  font-size: 10pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 1.3;
+  text-align: center;
+  color: #666;
+}
+
+.cover-penulis {
+  margin: 0;
+}
+
+.cover-label {
+  font-size: 12pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 0 0 8pt 0;
+}
+
+.cover-penulis-nama {
+  font-size: 12pt;
+  line-height: 1.8;
+  margin: 2pt 0;
+}
+
+.cover-nim {
+  font-size: 11pt;
+  font-weight: normal;
+  color: #333;
+}
+
+.cover-univ {
+  font-size: 12pt;
+  font-weight: bold;
+  line-height: 2;
+  margin: 0;
+  padding-top: 0;
+}
+
+.cover-univ p {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   HALAMAN KATA PENGANTAR
+   ============================================ */
+.kata-pengantar-page .section-body {
+  flex: 1;
+  justify-content: space-between;
+}
+
+.ttd-area {
+  margin-top: 48pt;
+  text-align: right;
+  line-height: 1.8;
+}
+
+.ttd-area p {
+  margin: 0;
+}
+
+/* Ruang tanda tangan setelah baris tempat/tanggal */
+.ttd-area > p:first-child {
+  margin-bottom: 1.5cm;
+}
+
+.ttd-nama {
+  margin-top: 60pt !important;
+  white-space: pre-line; /* Penting: biarkan newline alami dari data */
+  font-weight: bold;
+}
+
+/* ============================================
+   HALAMAN DAFTAR ISI
+   ============================================ */
+.daftar-isi-page .section-body {
+  padding-top: 12pt;
+}
+
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8pt;
+}
+
+.toc-item {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  font-size: 12pt;
+  line-height: 1.6;
+  margin-bottom: 8pt;
+}
+
+.toc-level-main {
+  padding-left: 0;
+}
+
+.toc-level-sub {
+  padding-left: 1.5rem;
+}
+
+.toc-level-subsub {
+  padding-left: 2.75rem;
+}
+
+.toc-left {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+}
+
+.toc-title {
+  display: inline;
+  position: relative;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.toc-heading .toc-title {
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.toc-title::after {
+  content: " ................................................................................................................................................................................................................";
+  position: absolute;
+  padding-left: 6px;
+  white-space: nowrap;
+  letter-spacing: 1.5px;
+  font-weight: normal;
+}
+
+.toc-page {
+  flex-shrink: 0;
+  font-weight: bold;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ============================================
+   HALAMAN BAB (ISI UTAMA)
+   ============================================ */
+.bab-page .section-body {
+  flex: 1;
+}
+
+.bab-figure {
+  display: block;
+  width: 100%;
+  margin: 14pt 0;
+  padding: 0;
+  clear: both;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.bab-figure-img {
+  display: block;
+  margin: 0 auto 6pt auto;
+  max-width: 100%;
+  max-height: 195mm;
+  height: auto;
+  object-fit: contain;
+}
+
+.bab-figure-caption {
+  margin: 0;
+  font-size: 11pt;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.bab-table-block {
+  margin: 0 0 14pt 0;
+  clear: both;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.bab-table-caption {
+  margin: 14pt 0 6pt 0;
+  font-size: 11pt;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.bab-academic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11pt;
+  line-height: 1.4;
+}
+
+.bab-academic-table th,
+.bab-academic-table td {
+  border: 1px solid #000000;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.bab-academic-table th {
+  font-weight: bold;
+  text-align: center;
+  background-color: #f5f5f5;
+}
+
+/* ============================================
+   HALAMAN DAFTAR PUSTAKA
+   ============================================ */
+.daftar-pustaka-page .section-body {
+  padding-top: 12pt;
+}
+
+.references-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12pt;
+}
+
+.reference-item {
+  /* Hanging indent: padding-left 1.25cm, text-indent -1.25cm */
+  padding-left: 1.25cm;
+  text-indent: -1.25cm;
+  text-align: justify;
+  text-justify: inter-word;
+  line-height: inherit;
+  font-size: 12pt;
+  margin-bottom: 12pt;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.reference-item em {
+  font-style: italic;
+}
+
+/* ============================================
+   HALAMAN LAMPIRAN
+   ============================================ */
+.lampiran-page .section-body {
+  padding-top: 12pt;
+  display: flex;
+  flex-direction: column;
+  gap: 24pt;
+}
+
+.lampiran-item {
+  margin-bottom: 24pt;
+  page-break-inside: avoid;
+}
+
+.lampiran-title {
+  font-size: 12pt;
+  font-weight: bold;
+  margin: 0 0 6pt 0;
+}
+
+.lampiran-gambar {
+  margin-top: 12pt;
+  text-align: center;
+}
+
+.lampiran-gambar img {
+  max-width: 100%;
+  max-height: 15cm;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   RESPONSIVE - Untuk zoom kecil di layar laptop
+   ============================================ */
+@media (max-width: 1200px) {
+  .paper-preview {
+    padding: 20px 10px;
+    gap: 16px;
+  }
+}
