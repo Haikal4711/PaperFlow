@@ -61,17 +61,6 @@ npm run preview
 
 ---
 
-## ☁️ Deploy Gratis ke Vercel
-
-1. Push repositori ini ke GitHub.
-2. Buka [vercel.com](https://vercel.com) → **Add New Project** → pilih repositori `paperflow`.
-3. Vercel otomatis mendeteksi Vite. Biarkan pengaturan default.
-4. Klik **Deploy** — aplikasi langsung hidup di URL `*.vercel.app`.
-
-Setiap `git push` ke branch `main` akan otomatis men-deploy ulang.
-
----
-
 ## 📁 Struktur Proyek
 
 ```
